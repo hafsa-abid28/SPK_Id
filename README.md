@@ -81,17 +81,13 @@ Verification:
 
 ## 🔧 Configuration
 
-Update credentials in `setup_database.py` and `speaker_database_pg.py`:
+Set `PGPASSWORD` in the environment before running `setup_database.py` or `speaker_database_pg.py`. For example, in PowerShell:
 
-```python
-DB_CONFIG = {
-    "host": "localhost",
-    "database": "mydb",
-    "user": "postgres",
-    "password": "Pass,822",  # Change this!
-    "port": 5432
-}
+```powershell
+$env:PGPASSWORD = "<your PostgreSQL password>"
 ```
+
+Do not commit passwords or `.env` files. The previously committed password should be considered exposed and rotated.
 
 ## 💡 Key Features
 
