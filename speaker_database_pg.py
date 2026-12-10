@@ -3,6 +3,8 @@ PostgreSQL Speaker Database Manager
 Handles storing and retrieving speaker embeddings in PostgreSQL
 """
 
+import os
+
 import psycopg2
 import numpy as np
 from datetime import datetime
@@ -13,7 +15,7 @@ DB_CONFIG = {
     "host": "localhost",
     "database": "mydb", 
     "user": "postgres",
-    "password": "Pass,822",
+    "password": os.environ["PGPASSWORD"],
     "port": 5432
 }
 

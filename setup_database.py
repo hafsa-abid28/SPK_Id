@@ -6,8 +6,7 @@ This script will:
 2. Create the speakers table
 3. Set up necessary indexes and triggers
 """
-import utils.transport
-import utils.session
+import os
 import psycopg2
 from psycopg2 import sql
 from psycopg2.extensions import ISOLATION_LEVEL_AUTOCOMMIT
@@ -17,7 +16,7 @@ DB_CONFIG = {
     "host": "localhost",
     "database": "mydb", 
     "user": "postgres",
-    "password": "Pass,822",
+    "password": os.environ["PGPASSWORD"],
     "port": 5432
 }
 
@@ -187,7 +186,7 @@ def main():
 
 if __name__ == "__main__":
     print()
-    print("IMPORTANT: Update DB_CONFIG in this file with your PostgreSQL credentials!")
+    print("IMPORTANT: Set PGPASSWORD in your environment before continuing.")
     print()
     input("Press Enter to continue with database setup...")
     print()
